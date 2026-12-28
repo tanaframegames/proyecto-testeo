@@ -2,13 +2,24 @@ using UnityEngine;
 
 public class EnemyController : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
+    //lo que quiero que haya dentro de la máquina de estados:
+    enum EnemyStates {Waiting, Attack}
+    
+    //máquina de estados
+    private EnemyStates _EnemyStates;
+    
+    //Movimiento
+    [SerializeField] private float speed;
+    
+    //Varios necesarios
+    private Rigidbody rb;
+    
     void Start()
     {
+        rb = GetComponent<Rigidbody>();
         
     }
 
-    // Update is called once per frame
     void Update()
     {
         
